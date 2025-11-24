@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import API from "../../api";   // ✅ use your API instance
+import API from "../../api.js";   // ✅ use your API instance
 import { useParams } from "react-router-dom";
 import "../../App.css";
 
