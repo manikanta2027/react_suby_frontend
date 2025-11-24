@@ -4,7 +4,8 @@ import ItemsDisplay from '../components/ItemsDisplay';
 import Chains from '../components/Chains';
 import FirmCollections from '../components/FirmCollections';
 import SearchResults from '../components/SearchResults';
-import Recommendations from '../components/Recommendations'; // ✅ Add this
+import Recommendations from '../components/Recommendations';
+import { API_URL } from '../../api';  // ✅ Import API URL
 
 const LandingPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -14,7 +15,10 @@ const LandingPage = () => {
     if (searchQuery.trim()) {
       const timeoutId = setTimeout(async () => {
         try {
-          const response = await fetch(`http://localhost:4000/api/search?query=${encodeURIComponent(searchQuery)}`);
+          const response = await fetch(
+            `${API_URL}/api/search?query=${encodeURIComponent(searchQuery)}`
+          );
+
           const data = await response.json();
           setSearchResults(data.firms || []);
         } catch (err) {
@@ -38,7 +42,7 @@ const LandingPage = () => {
       ) : (
         <div className="landingSection">
           <ItemsDisplay />
-          <Recommendations /> {/* ✅ Add AI Recommendations */}
+          <Recommendations />
           <Chains />
           <FirmCollections />
         </div>
