@@ -8,24 +8,23 @@ const Login = () => {
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
 
-   const handleLogin = async (e) => {
-  e.preventDefault();
-  try {
-    // ✅ Remove any old token first
-    localStorage.removeItem('token');
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    try {
+      // Remove old token
+      localStorage.removeItem('token');
 
-    const res = await API.post('/user/login', { email, password });
+      const res = await API.post('/user/login', { email, password });
 
-    // ✅ Store the new token
-    localStorage.setItem('token', res.data.token);
+      // Store new token
+      localStorage.setItem('token', res.data.token);
 
-    alert('Login successful!');
-    navigate('/'); // replace '/' with your landing page
-  } catch (err) {
-    alert(err.response?.data?.error || 'Invalid email or password');
-  }
-}
- 
+      alert('Login successful!');
+      navigate('/');
+    } catch (err) {
+      alert(err.response?.data?.error || 'Invalid email or password');
+    }
+  };
 
   return (
     <div className="login-container">
@@ -47,8 +46,19 @@ const Login = () => {
           required
         />
         <br/>
+
+        {/* 🔥 Forgot Password Link Added Here */}
+        <p
+          className="link"
+          style={{ color: 'blue', cursor: 'pointer', marginBottom: '10px' }}
+          onClick={() => navigate('/forgot-password')}
+        >
+          Forgot Password?
+        </p>
+
         <button type="submit">Login</button>
       </form>
+
       <p>
         Don't have an account?{' '}
         <span
@@ -61,6 +71,6 @@ const Login = () => {
       </p>
     </div>
   );
-}
+};
 
 export default Login;

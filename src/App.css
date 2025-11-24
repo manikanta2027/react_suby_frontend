@@ -870,3 +870,85 @@ padding-left: 10px;;
     font-size: 14px;
   }
 }
+
+
+
+
+/* ===== Auth Common Container ===== */
+.auth-card {
+  width: 380px;
+  margin: 90px auto;
+  padding: 35px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+/* Page Title */
+.auth-title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #ff4500;
+}
+
+/* Input Fields */
+.auth-input {
+  width: 90%;
+  padding: 12px;
+  margin: 12px 0;
+  font-size: 16px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  outline: none;
+}
+
+.auth-input:focus {
+  border-color: #ff4500;
+  box-shadow: 0px 0px 4px rgba(255, 69, 0, 0.6);
+}
+
+/* Buttons */
+.auth-button {
+  width: 95%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #ff4500;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.auth-button:hover {
+  background: #e63e00;
+}
+
+/* Message Text */
+.auth-message {
+  margin-top: 15px;
+  font-size: 15px;
+  color: green;
+}
+
+.auth-error {
+  margin-top: 15px;
+  font-size: 15px;
+  color: red;
+}
+
+/* Extra Link Text */
+.auth-link {
+  color: blue;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
