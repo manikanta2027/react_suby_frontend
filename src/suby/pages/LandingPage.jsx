@@ -5,7 +5,7 @@ import Chains from '../components/Chains';
 import FirmCollections from '../components/FirmCollections';
 import SearchResults from '../components/SearchResults';
 import Recommendations from '../components/Recommendations';
-import { API_URL } from '../../api.js';  // ✅ Import API URL
+import { API_URL } from '../api';  // ✅ Import API URL
 
 const LandingPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
