@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import API from "../../api";   // ✅ use your API instance
 import { useParams } from "react-router-dom";
 import "../../App.css";
 
@@ -11,10 +11,9 @@ function ResetPassword() {
   const handleReset = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post(
-        `http://localhost:4000/user/reset-password/${token}`,
-        { password }
-      );
+      // ✅ Send request to Render backend, not localhost
+      const res = await API.post(`/user/reset-password/${token}`, { password });
+
       setMessage(res.data.message);
     } catch (err) {
       setMessage(err.response?.data?.message || "Error resetting password");

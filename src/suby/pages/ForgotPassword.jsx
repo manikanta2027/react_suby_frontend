@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import API from "../../api";     // ✅ use your API instance
 import "../../App.css";
 
 function ForgotPassword() {
@@ -9,9 +9,9 @@ function ForgotPassword() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:4000/user/forgot-password", {
-        email,
-      });
+      // ✅ Send request to Render backend (NO localhost)
+      const res = await API.post("/user/forgot-password", { email });
+
       setMessage(res.data.message);
     } catch (err) {
       setMessage(err.response?.data?.message || "Error sending email");
