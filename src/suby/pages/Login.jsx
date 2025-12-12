@@ -17,7 +17,15 @@ const Login = () => {
       const res = await API.post('/user/login', { email, password });
 
       // Store new token
+      // Store new token
       localStorage.setItem('token', res.data.token);
+
+// ✅ Store username from backend response
+      localStorage.setItem('username', res.data.user.name);
+
+// (Optional) store userId if needed
+      localStorage.setItem('userId', res.data.user.id);
+      
 
       alert('Login successful!');
       navigate('/');

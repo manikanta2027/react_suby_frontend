@@ -5,6 +5,7 @@ import API from '../api';
 const TopBar = ({ setSearchQuery }) => {
   const navigate = useNavigate();
   const token = localStorage.getItem('token');
+  const username = localStorage.getItem("username");
   const [query, setQuery] = useState('');
   const [cartCount, setCartCount] = useState(0);
 
@@ -61,6 +62,14 @@ const TopBar = ({ setSearchQuery }) => {
       <div className="userAuth">
         {token ? (
           <>
+           {/* ⭐ Display Username */}
+            <span style={{
+             marginRight: '12px',
+             fontWeight: '600',
+              fontSize: '16px'
+                }}>
+               Hi, {username} 👋
+              </span>
             {/* Cart Button */}
             <button
               onClick={() => navigate('/cart')}

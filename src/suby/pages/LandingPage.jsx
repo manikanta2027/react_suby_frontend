@@ -5,11 +5,13 @@ import Chains from '../components/Chains';
 import FirmCollections from '../components/FirmCollections';
 import SearchResults from '../components/SearchResults';
 import Recommendations from '../components/Recommendations';
-import { API_URL } from '../api';  // ✅ Import API URL
+import { API_URL } from '../api';
 
 const LandingPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
+
+  const username = localStorage.getItem("username");  // ⭐ Get stored name
 
   useEffect(() => {
     if (searchQuery.trim()) {
@@ -35,7 +37,7 @@ const LandingPage = () => {
 
   return (
     <div>
-      <TopBar setSearchQuery={setSearchQuery} />
+      <TopBar setSearchQuery={setSearchQuery} username={username} />
 
       {searchQuery.trim() ? (
         <SearchResults firms={searchResults} searchQuery={searchQuery} />
